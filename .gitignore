@@ -1,0 +1,7 @@
+# 自動化執行期產物與快取（不納入版本控制）
+automation/staging/
+automation/__pycache__/
+automation/stages/__pycache__/
+*.pyc
+__pycache__/
+.DS_Store

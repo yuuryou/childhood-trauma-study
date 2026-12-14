@@ -1,0 +1,43 @@
+# ============================================================
+# 每月自動化 pipeline 配置（childhood_trauma 專案）
+# 所有路徑均由程式碼基於專案根自動推導，此檔僅存放參數設定
+# ============================================================
+
+# Unpaywall 與 OpenAlex API 所需郵箱（請填寫真實郵箱，供學術來源辨識）
+email: "your_email@example.com"
+
+# 檢索關鍵詞（s1_search 使用，PubMed / OpenAlex 均以 OR 組合查詢）
+keywords:
+  - "CPTSD"
+  - "complex PTSD"
+  - "childhood trauma"
+  - "developmental trauma"
+  - "polyvagal"
+  - "dissociation"
+
+# 日期窗口：檢索近 N 天內發表的文獻（s1_search 使用）
+date_window_days: 90
+
+# PubMed E-utilities 設定
+pubmed:
+  base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+  esearch_retmax: 60      # esearch 每次最大回傳 PMID 數
+  esummary_batch: 100     # esummary 每次批量查詢 ID 數
+
+# OpenAlex 設定
+openalex:
+  base_url: "https://api.openalex.org/works"
+  per_page: 50
+
+# 下載閾值（s2_download 使用）
+download:
+  max_papers_per_run: 30      # 本次最多嘗試下載篇數（超出部分記為 skipped）
+  min_pdf_bytes: 1000         # 最小有效 PDF 大小（bytes），低於此值視為下載失敗
+  request_timeout: 30         # HTTP 請求超時（秒）
+  max_download_attempts: 3    # 每篇最多嘗試下載次數（三層來源依序嘗試）
+
+# 部署設定（s7_deploy 使用）
+deploy:
+  backup_prefix: "website-backup-"
+  git_remote: "origin"
+  git_branch: "main"
